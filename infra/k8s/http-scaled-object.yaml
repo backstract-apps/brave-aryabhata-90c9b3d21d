@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brave-aryabhata-90c9b3d21d-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-324e3d-coll-e47c802f338244fd955b7bb793cfe23d/ # e.g. /infallible-naveen-... brave-aryabhata-90c9b3d21d/
+  scaleTargetRef:
+    name: brave-aryabhata-90c9b3d21d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brave-aryabhata-90c9b3d21d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
